@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/jonasaraldi/go-auth/app/api/models"
 	user_repository "github.com/jonasaraldi/go-auth/domain/repositories"
-	"github.com/jonasaraldi/go-auth/dtos"
 )
 
 type Login struct {
@@ -19,7 +19,7 @@ type JwtResult struct {
 	Expiration time.Time `json:"expiration"`
 }
 
-func Auth(login dtos.LoginDto) (*JwtResult, error) {
+func Auth(login models.LoginDto) (*JwtResult, error) {
 	user := user_repository.Find(login.Email, login.Password)
 
 	secretKey := []byte("siodja9878bdh")
